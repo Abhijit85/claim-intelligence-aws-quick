@@ -1,0 +1,12 @@
+.env
+backend/.env
+.venv
+.git
+__pycache__
+*.pyc
+.pytest_cache
+frontend/node_modules
+frontend/dist
+dashboard
+*.zip
+*.pptx

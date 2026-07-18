@@ -1,0 +1,19 @@
+fastapi
+uvicorn
+boto3
+botocore
+pydantic
+python-dotenv
+pymongo
+faker
+langchain-aws          # Bedrock reasoning (optional at runtime; graceful fallback)
+
+# Optional integrations (graceful fallbacks if absent)
+voyageai<0.5           # primary embedding provider; keep compatible with langchain-aws 0.2.x
+# bedrock-agentcore    # AgentCore short-term session memory
+mcp                    # MongoDB-backed MCP server (scripts/mcp_server.py)
+sse-starlette<3        # keep compatible with FastAPI's Starlette range
+
+# Dev / test
+pytest
+httpx

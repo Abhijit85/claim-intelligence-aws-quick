@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "principal-claims-mongodb": {
+      "command": "/Users/abhijit.chakraborty/Documents/GitHub/AI-Credit-Scoring/.venv/bin/python",
+      "args": [
+        "/Users/abhijit.chakraborty/Documents/GitHub/AI-Credit-Scoring/scripts/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "/Users/abhijit.chakraborty/Documents/GitHub/AI-Credit-Scoring"
+      }
+    }
+  }
+}

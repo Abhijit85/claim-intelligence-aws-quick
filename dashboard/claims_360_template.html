@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Claims 360 — Principal (Life &amp; Disability)</title>
+<style>
+  :root{
+    --surface-0:#f4f6f5; --surface-1:#ffffff; --border:#e6e8e6;
+    --text-1:#0b1f1c; --text-2:#54615d; --text-3:#8a938f;
+    --s-life:#008300; --s-std:#2a78d6; --s-ltd:#1baf7a;
+    --st-paid:#0ca30c; --st-approved:#1baf7a; --st-review:#2a78d6;
+    --st-submitted:#86b6ef; --st-pending:#eda100; --st-denied:#d03b3b; --st-closed:#8a938f;
+    --accent:#00684A; --grid:#eceeec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --surface-0:#12181a; --surface-1:#1a2224; --border:#2a3436;
+      --text-1:#f2f5f4; --text-2:#aab6b2; --text-3:#7c8783;
+      --s-life:#33a86b; --s-std:#3987e5; --s-ltd:#199e70;
+      --st-paid:#0ca30c; --st-approved:#199e70; --st-review:#3987e5;
+      --st-submitted:#5598e7; --st-pending:#c98500; --st-denied:#e66767; --st-closed:#7c8783;
+      --accent:#00ED64; --grid:#2a3436;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface-0);color:var(--text-1);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:28px 32px 48px;}
+  .head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  h1{font-size:24px;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--text-2);font-size:13px;margin:2px 0 22px}
+  .eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:20px}
+  .kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px 16px 14px}
+  .kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .kpi .l{font-size:11.5px;color:var(--text-2);margin-top:3px;line-height:1.3}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:16px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+  .card h2{font-size:14px;margin:0 0 2px;font-weight:650}
+  .card .cap{font-size:11.5px;color:var(--text-3);margin:0 0 12px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;color:var(--text-3);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  td{padding:8px;border-bottom:1px solid var(--grid);color:var(--text-1)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12px}
+  .bar-row .lab{width:132px;color:var(--text-2);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row .track{flex:1;background:var(--grid);border-radius:5px;height:14px;overflow:hidden}
+  .bar-row .fill{display:block;height:100%;border-radius:5px;min-width:2px}
+  .bar-row .val{width:74px;text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums;flex:none}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .tip{position:fixed;pointer-events:none;background:var(--text-1);color:var(--surface-1);
+    padding:6px 9px;border-radius:7px;font-size:11.5px;opacity:0;transition:opacity .08s;z-index:10;white-space:nowrap}
+  .foot{color:var(--text-3);font-size:11px;margin-top:18px}
+  @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Principal · Benefits &amp; Protection</div>
+      <h1>Claims 360 — Life &amp; Disability</h1>
+    </div>
+    <div class="sub" id="stamp"></div>
+  </div>
+  <div class="sub">Synthetic demo data · MongoDB Atlas + Quick Desktop · not real customer data</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Monthly claim volume</h2>
+      <p class="cap">Claims filed per month by type (stacked)</p>
+      <div id="trend"></div>
+      <div class="legend" id="trend-legend"></div>
+    </div>
+    <div class="card">
+      <h2>Status mix</h2>
+      <p class="cap">All claims by adjudication status</p>
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h2>Claims by state</h2>
+      <p class="cap">Top 12 states by volume</p>
+      <div id="states"></div>
+    </div>
+    <div class="card">
+      <h2>Top causes</h2>
+      <p class="cap">Leading condition categories</p>
+      <div id="causes"></div>
+    </div>
+    <div class="card">
+      <h2>Claim mix</h2>
+      <p class="cap">Share by product line</p>
+      <div id="typemix"></div>
+      <div class="legend" id="type-legend"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Highest-benefit claims</h2>
+    <p class="cap">Largest open and settled claims by benefit amount</p>
+    <table id="topclaims"><thead><tr>
+      <th>Claim ID</th><th>Type</th><th>State</th><th>Condition</th><th>Status</th><th class="num">Benefit</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="foot">Claims 360 · generated from <span id="n"></span> synthetic claims over 24 months · palette validated (CVD-safe) · light/dark aware</div>
+  <div class="tip" id="tip"></div>
+
+<script>
+const DATA = __DATA__;
+const $ = s => document.querySelector(s);
+const tip = $('#tip');
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmtUSD = n => '$'+Math.round(n).toLocaleString();
+const fmtK = n => n>=1e6? '$'+(n/1e6).toFixed(1)+'M' : n>=1e3? '$'+(n/1e3).toFixed(0)+'k' : '$'+n;
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';}
+function hideTip(){tip.style.opacity=0;}
+
+// ---- KPIs ----
+const k = DATA.kpis;
+const kpis = [
+  ['Total claims', k.total_claims.toLocaleString()],
+  ['Open rate', k.open_rate_pct+'%'],
+  ['Flagged for review', k.flagged_claims.toLocaleString()],
+  ['Benefit paid', fmtK(k.total_paid_benefit)],
+  ['Benefit incurred', fmtK(k.total_incurred_benefit)],
+  ['Avg days to decision', k.avg_days_to_decision],
+];
+$('#kpis').innerHTML = kpis.map(x=>`<div class="kpi"><div class="v">${x[1]}</div><div class="l">${x[0]}</div></div>`).join('');
+$('#n').textContent = k.total_claims.toLocaleString();
+$('#stamp').textContent = 'Portfolio snapshot · '+DATA.trends_by_type.months[0]+' → '+DATA.trends_by_type.months.slice(-1)[0];
+
+// ---- Stacked area: monthly by type ----
+(function(){
+  const t = DATA.trends_by_type, months = t.months;
+  const series = [['Life','--s-life'],['Short-Term Disability','--s-std'],['Long-Term Disability','--s-ltd']];
+  const W=640,H=230,PL=38,PR=12,PT=12,PB=26, iw=W-PL-PR, ih=H-PT-PB;
+  const totals = months.map((_,i)=>series.reduce((a,s)=>a+t[s[0]][i],0));
+  const maxY = Math.max(...totals)*1.1;
+  const x = i => PL + (months.length<=1?0:i*iw/(months.length-1));
+  const y = v => PT + ih - (v/maxY)*ih;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly claim volume by type">`;
+  for(let g=0;g<=4;g++){const gv=maxY*g/4, gy=y(gv);
+    svg+=`<line x1="${PL}" y1="${gy}" x2="${W-PR}" y2="${gy}" stroke="${cssv('--grid')}" stroke-width="1"/>`;
+    svg+=`<text x="${PL-6}" y="${gy+3}" text-anchor="end" font-size="9" fill="${cssv('--text-3')}">${Math.round(gv)}</text>`;}
+  let cum = months.map(()=>0);
+  series.forEach(s=>{
+    const col=cssv(s[1]);
+    const lower=cum.slice();
+    cum=cum.map((c,i)=>c+t[s[0]][i]);
+    let up=months.map((_,i)=>`${x(i)},${y(cum[i])}`).join(' ');
+    let dn=months.map((_,i)=>`${x(i)},${y(lower[i])}`).reverse().join(' ');
+    svg+=`<polygon points="${up} ${dn}" fill="${col}" fill-opacity="0.88" stroke="${cssv('--surface-1')}" stroke-width="1"/>`;
+  });
+  // x labels every 3 months
+  months.forEach((m,i)=>{ if(i%3===0||i===months.length-1){
+    svg+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9" fill="${cssv('--text-3')}">${m.slice(2)}</text>`;}});
+  // hover columns
+  months.forEach((m,i)=>{
+    const bw=iw/months.length;
+    svg+=`<rect x="${x(i)-bw/2}" y="${PT}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"></rect>`;
+  });
+  svg+=`</svg>`;
+  const el=$('#trend'); el.innerHTML=svg;
+  el.querySelectorAll('rect[data-i]').forEach(r=>{
+    r.addEventListener('mousemove',e=>{const i=+r.dataset.i;
+      showTip(e,`<b>${months[i]}</b><br>Life ${t['Life'][i]} · STD ${t['Short-Term Disability'][i]} · LTD ${t['Long-Term Disability'][i]}<br>Total ${totals[i]}`);});
+    r.addEventListener('mouseleave',hideTip);
+  });
+  $('#trend-legend').innerHTML = series.map(s=>`<span><i class="dot" style="background:${cssv(s[1])}"></i>${s[0]}</span>`).join('');
+})();
+
+// ---- Status mix: horizontal bars ----
+(function(){
+  const order=[['Paid','--st-paid'],['Approved','--st-approved'],['In Review','--st-review'],
+    ['Submitted','--st-submitted'],['Pending Info','--st-pending'],['Denied','--st-denied'],['Closed','--st-closed']];
+  const bs=k.by_status, max=Math.max(...Object.values(bs));
+  $('#status').innerHTML = order.filter(o=>bs[o[0]]).map(o=>{
+    const v=bs[o[0]], w=(v/max*100).toFixed(1);
+    return `<div class="bar-row"><span class="lab">${o[0]}</span><span class="track"><span class="fill" style="width:${w}%;background:var(${o[1]})"></span></span><span class="val">${v}</span></div>`;
+  }).join('');
+})();
+
+// ---- Claims by state (top 12) ----
+(function(){
+  const rows=DATA.by_state.slice(0,12), max=rows[0].count;
+  $('#states').innerHTML = rows.map(r=>{
+    const w=(r.count/max*100).toFixed(1);
+    return `<div class="bar-row" data-tip="${r.state}: ${r.count} claims · ${fmtK(r.total_benefit)}">
+      <span class="lab">${r.state}</span><span class="track"><span class="fill" style="width:${w}%;background:var(--s-std)"></span></span><span class="val">${r.count}</span></div>`;
+  }).join('');
+  $('#states').querySelectorAll('.bar-row').forEach(el=>{
+    el.addEventListener('mousemove',e=>showTip(e,el.dataset.tip));el.addEventListener('mouseleave',hideTip);});
+})();
+
+// ---- Top causes ----
+(function(){
+  const rows=k.top_causes, max=rows[0][1];
+  $('#causes').innerHTML = rows.map(r=>{
+    const w=(r[1]/max*100).toFixed(1);
+    return `<div class="bar-row"><span class="lab">${r[0]}</span><span class="track"><span class="fill" style="width:${w}%;background:var(--s-ltd)"></span></span><span class="val">${r[1]}</span></div>`;
+  }).join('');
+})();
+
+// ---- Claim mix donut ----
+(function(){
+  const bt=k.by_type, series=[['Life','--s-life'],['Short-Term Disability','--s-std'],['Long-Term Disability','--s-ltd']];
+  const total=Object.values(bt).reduce((a,b)=>a+b,0);
+  const R=64,r=40,cx=90,cy=90; let a0=-Math.PI/2; let svg=`<svg viewBox="0 0 180 180" style="max-width:180px;margin:0 auto">`;
+  series.forEach(s=>{
+    const frac=(bt[s[0]]||0)/total, a1=a0+frac*2*Math.PI;
+    const x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
+    const xi1=cx+r*Math.cos(a1),yi1=cy+r*Math.sin(a1),xi0=cx+r*Math.cos(a0),yi0=cy+r*Math.sin(a0);
+    const large=frac>0.5?1:0;
+    svg+=`<path d="M ${x0} ${y0} A ${R} ${R} 0 ${large} 1 ${x1} ${y1} L ${xi1} ${yi1} A ${r} ${r} 0 ${large} 0 ${xi0} ${yi0} Z" fill="${cssv(s[1])}" stroke="${cssv('--surface-1')}" stroke-width="2"/>`;
+    a0=a1;
+  });
+  svg+=`<text x="90" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="${cssv('--text-1')}">${total}</text>`;
+  svg+=`<text x="90" y="104" text-anchor="middle" font-size="10" fill="${cssv('--text-3')}">claims</text></svg>`;
+  $('#typemix').innerHTML=svg;
+  $('#type-legend').innerHTML = series.map(s=>`<span><i class="dot" style="background:${cssv(s[1])}"></i>${s[0]} · ${bt[s[0]]||0}</span>`).join('');
+})();
+
+// ---- Top claims table ----
+(function(){
+  const statusColor={Paid:'--st-paid',Approved:'--st-approved','In Review':'--st-review',
+    Submitted:'--st-submitted','Pending Info':'--st-pending',Denied:'--st-denied',Closed:'--st-closed'};
+  $('#topclaims tbody').innerHTML = DATA.top_claims.map(c=>{
+    const col=cssv(statusColor[c.status]||'--st-closed');
+    return `<tr><td>${c.claim_id}</td><td>${c.claim_type}</td><td>${c.state}</td>
+      <td>${c.diagnosis}</td><td><span class="pill" style="background:${col}22;color:${col}">${c.status}</span></td>
+      <td class="num">${fmtUSD(c.benefit_amount)}</td></tr>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

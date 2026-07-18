@@ -1,0 +1,20 @@
+FROM --platform=linux/arm64 python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+WORKDIR /app
+
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY agentcore_mcp.py /app/agentcore_mcp.py
+COPY scripts /app/scripts
+COPY src /app/src
+COPY data /app/data
+
+RUN useradd --create-home --shell /usr/sbin/nologin mcp
+USER mcp
+
+CMD ["python", "agentcore_mcp.py"]

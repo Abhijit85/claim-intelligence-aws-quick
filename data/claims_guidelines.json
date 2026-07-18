@@ -1,0 +1,38 @@
+[
+  {
+    "guideline_id": "ltd-own-occ-v2",
+    "title": "LTD own-occupation vs any-occupation",
+    "claim_types": ["Long-Term Disability"],
+    "text": "Long-term disability benefits during the initial benefit period are evaluated against the claimant's own occupation. After the own-occupation period, evaluate against any occupation for which the claimant is reasonably suited by education, training and experience. Occupation class 3A/4A claimants with musculoskeletal conditions require a functional capacity evaluation before approval."
+  },
+  {
+    "guideline_id": "elimination-period-v1",
+    "title": "Elimination (waiting) period verification",
+    "claim_types": ["Short-Term Disability", "Long-Term Disability"],
+    "text": "Confirm the elimination period has been satisfied before approving disability benefits. STD benefits begin after the elimination period (commonly 7-14 days); LTD after 90-180 days. Claims filed before the elimination period is satisfied should be set to Pending Info, not Denied."
+  },
+  {
+    "guideline_id": "mental-health-limit-v1",
+    "title": "Mental / nervous condition limitations",
+    "claim_types": ["Short-Term Disability", "Long-Term Disability"],
+    "text": "Mental health and substance-related disability claims are commonly subject to a 24-month benefit limitation unless hospitalized. Require an attending physician statement and treatment plan. Do not auto-deny; route to clinical review."
+  },
+  {
+    "guideline_id": "life-contestability-v2",
+    "title": "Life contestability period",
+    "claim_types": ["Life"],
+    "text": "Life claims where death occurs within the two-year contestable period require review of the original application for material misrepresentation. Verify the death certificate and cause of death. Accidental death may qualify for additional AD&D benefit. Flag contestable_period and route to review before payment."
+  },
+  {
+    "guideline_id": "documentation-completeness-v1",
+    "title": "Documentation completeness",
+    "claim_types": ["Life", "Short-Term Disability", "Long-Term Disability"],
+    "text": "A complete claim requires the claim form plus condition-specific documentation: attending physician statement and functional capacity evaluation for disability; certified death certificate and beneficiary designation for life. Missing an attending physician statement (missing_APS) sets status to Pending Info and triggers an outreach request."
+  },
+  {
+    "guideline_id": "fraud-routing-v1",
+    "title": "Fraud and anomaly routing",
+    "claim_types": ["Life", "Short-Term Disability", "Long-Term Disability"],
+    "text": "A fraud/anomaly score above 0.6, or the presence of duplicate_suspected or occupation_mismatch flags, overrides an otherwise favorable assessment and routes the claim to the special investigations unit. High scores are a routing signal for review, not grounds for automatic denial."
+  }
+]
